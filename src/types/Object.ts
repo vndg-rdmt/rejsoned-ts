@@ -1,0 +1,53 @@
+import {
+    ErrorFieldFailed,
+    ErrorMismatchType,
+    ErrorUnmarshalError,
+} from "../errors";
+import JSONType from "../JSONType";;
+
+
+export default class JSONObject<T extends {[key: string]: any,}> extends JSONType<T>{
+
+    static get typeName(): string {
+        return "Object";
+    }
+
+    constructor(
+        protected readonly fields: Array<{field: keyof T, jsontype: JSONType<any>}>,
+    ) {
+        super();
+    }
+
+    get name(): string {
+        return JSONObject.typeName;
+    }
+    
+    unmarshal(value: any): T|ErrorUnmarshalError {
+        if (typeof value === "object") {
+            return this.parseFields(value);
+        }
+
+        return new ErrorMismatchType(this.name, typeof value)
+    }
+
+    default() {
+        return {} as T;
+    }
+
+    protected parseFields(obj: T): T|ErrorUnmarshalError {
+        for (let i = 0; i < this.fields.length; i++) {
+            const value = this.fields[i].jsontype.unmarshal(
+                obj[this.fields[i].field]
+            );
+            if (ErrorUnmarshalError.is(value)) {
+                return new ErrorFieldFailed(
+                    this.fields[i].field as string,
+                    value,
+                )
+            };
+            obj[this.fields[i].field] = value;
+        }
+
+        return obj;
+    }
+}

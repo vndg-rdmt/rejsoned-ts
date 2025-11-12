@@ -1,0 +1,32 @@
+{
+  "name": "rejsoned",
+  "version": "1.0.0",
+  "description": "Finally a typescript types schema parser and validator for working with JSON",
+  "main": "index.ts",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+github.com/vndg-rdmt/rejsoned.git"
+  },
+  "keywords": [
+    "typescript",
+    "json",
+    "fetch",
+    "parse",
+    "schema",
+    "json-schema",
+    "validation",
+    "json-validation"
+  ],
+  "author": "VNDG RDMT",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vndg-rdmt/rejsoned/issues"
+  },
+  "homepage": "https://github.com/vndg-rdmt/rejsoned#readme"
+}
