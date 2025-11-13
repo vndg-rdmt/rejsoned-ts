@@ -45,6 +45,10 @@ namespace Rejsoned {
         return new JSONInt64();
     }
 
+    export function array<T>(tag: JSONTag<Array<T>, JSONType<Array<T>>>) {
+        return new JSONArray<T>(tag);
+    }
+
     export function object<T extends {[key: string]: any}>(proto: new () => T, fields: Array<JSONField<keyof T, any, any>>): JSONObject<T> {
         return new JSONObject<T>(proto, fields);
     }
