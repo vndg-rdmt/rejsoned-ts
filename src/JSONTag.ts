@@ -1,6 +1,6 @@
 import { ErrorFailedState, ErrorUnmarshalError } from "./errors";
 import { JSONTagOptions } from "./JSONTagOptions";
-import { JSONType } from "./JSONType";
+import JSONType from "./JSONType";
 
 export type TOptional<T extends any> = (T|undefined);
 export type TNullable<T extends any> = (T|null);

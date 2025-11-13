@@ -3,17 +3,18 @@ import {
     ErrorMismatchType,
     ErrorUnmarshalError,
 } from "../errors";
-import JSONType from "../JSONType";;
+import JSONType from "../JSONType";
+import JSONObjectField from "../JSONObjectField";
 
 
-export default class JSONObject<T extends {[key: string]: any,}> extends JSONType<T>{
+export default class JSONObject<T extends {[key: string]: any}> extends JSONType<T>{
 
     static get typeName(): string {
         return "Object";
     }
 
     constructor(
-        protected readonly fields: Array<{field: keyof T, jsontype: JSONType<any>}>,
+        protected readonly fields: Array<JSONObjectField<keyof T, any, any>>,
     ) {
         super();
     }
@@ -36,7 +37,7 @@ export default class JSONObject<T extends {[key: string]: any,}> extends JSONTyp
 
     protected parseFields(obj: T): T|ErrorUnmarshalError {
         for (let i = 0; i < this.fields.length; i++) {
-            const value = this.fields[i].jsontype.unmarshal(
+            const value = this.fields[i].tag.unmarshal(
                 obj[this.fields[i].field]
             );
             if (ErrorUnmarshalError.is(value)) {
