@@ -45,8 +45,8 @@ namespace Rejsoned {
         return new JSONInt64();
     }
 
-    export function object<T extends {[key: string]: any}>(fields: Array<JSONField<keyof T, any, any>>): JSONObject<T> {
-        return new JSONObject<T>(fields);
+    export function object<T extends {[key: string]: any}>(proto: new () => T, fields: Array<JSONField<keyof T, any, any>>): JSONObject<T> {
+        return new JSONObject<T>(proto, fields);
     }
 
     export function string(): JSONString {

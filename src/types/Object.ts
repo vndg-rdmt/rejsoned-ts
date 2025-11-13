@@ -14,6 +14,7 @@ export default class JSONObject<T extends {[key: string]: any}> extends JSONType
     }
 
     constructor(
+        protected readonly proto: (new () => T)|null|undefined,
         protected readonly fields: Array<JSONObjectField<keyof T, any, any>>,
     ) {
         super();
@@ -31,8 +32,12 @@ export default class JSONObject<T extends {[key: string]: any}> extends JSONType
         return new ErrorMismatchType(this.name, typeof value)
     }
 
+
     default() {
-        return {} as T;
+        if (!this.proto) {
+            return {} as T;
+        }
+        return new this.proto();
     }
 
     protected parseFields(obj: T): T|ErrorUnmarshalError {
