@@ -1,6 +1,6 @@
 {
   "name": "rejsoned",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Finally a typescript types schema parser and validator for working with JSON",
   "main": "index.ts",
   "directories": {
