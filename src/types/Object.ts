@@ -4,7 +4,7 @@ import {
     ErrorUnmarshalError,
 } from "../errors";
 import JSONType from "../JSONType";
-import JSONObjectField from "../JSONObjectField";
+import JSONObjectField from "../JSONField";
 
 
 export default class JSONObject<T extends {[key: string]: any}> extends JSONType<T>{

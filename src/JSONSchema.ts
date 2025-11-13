@@ -10,7 +10,7 @@ export default class JSONSchema<T extends JSONTag<any, any>> {
 
     protected readonly tag: T;
 
-    constructor (tag: T) {
+    constructor(tag: T) {
         this.tag = tag;
     }
 
