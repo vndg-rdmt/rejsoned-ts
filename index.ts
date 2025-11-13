@@ -24,7 +24,7 @@ export {
     JSONType,
 }
 
-export namespace Rejsoned {
+namespace Rejsoned {
 
     export const Array = JSONArray;
     export const Date = JSONDate;
@@ -62,18 +62,4 @@ export namespace Rejsoned {
     }
 }
 
-const rejsoned = {
-    array: JSONArray,
-    date: JSONDate,
-    int64: JSONInt64,
-    object: JSONObject,
-    string: JSONString,
-    schema: JSONSchema,
-    tag: JSONTag,
-    type: JSONType,
-    field: JSONField,
-    TagOptions: JSONTagOptions,
-}
-
-// export default rejsoned;
-
+export default Rejsoned;
